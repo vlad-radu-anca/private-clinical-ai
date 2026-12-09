@@ -39,7 +39,7 @@ jobs:
         with:
           fetch-depth: 0 # image tags are derived from the git history of each image's folder
 
-      - uses: aws-actions/configure-aws-credentials@v5
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ secrets.AWS_PLAN_ROLE_ARN }}
           aws-region: ${{ env.REGION }}

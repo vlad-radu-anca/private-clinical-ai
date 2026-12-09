@@ -73,7 +73,7 @@ jobs:
         with:
           fetch-depth: 0 # image tags come from the git history of each image's folder
 
-      - uses: aws-actions/configure-aws-credentials@v5
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: us-west-2 # where API calls go by default; every step names its region
@@ -192,7 +192,7 @@ jobs:
           account=$(aws sts get-caller-identity --query Account --output text)
           sed -i "s/${account}/<account>/g" evidence/* || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always() && steps.gpu.outputs.id != ''
         with:
           name: evidence-${{ github.run_number }}
